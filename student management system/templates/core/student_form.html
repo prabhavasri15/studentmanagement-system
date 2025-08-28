@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Add/Edit Student - SMS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="m-0">{{ view.object|default:'Add Student' }}</h2>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'department_add' %}"><i class="bi bi-plus-lg"></i> Add Department</a>
+</div>
+<form method="post" class="card p-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div>
+    <a class="btn btn-secondary" href="{% url 'student_list' %}">Cancel</a>
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

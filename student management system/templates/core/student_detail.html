@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Student - SMS{% endblock %}
+{% block content %}
+<h2>{{ object.first_name }} {{ object.last_name }}</h2>
+<ul class="list-group mb-3">
+  <li class="list-group-item"><strong>Roll:</strong> {{ object.roll_no }}</li>
+  <li class="list-group-item"><strong>Email:</strong> {{ object.email }}</li>
+  <li class="list-group-item"><strong>Department:</strong> {{ object.department }}</li>
+  <li class="list-group-item"><strong>DOB:</strong> {{ object.date_of_birth }}</li>
+  <li class="list-group-item"><strong>Address:</strong> {{ object.address|linebreaks }}</li>
+</ul>
+<a class="btn btn-secondary" href="{% url 'student_list' %}">Back</a>
+<a class="btn btn-primary" href="{% url 'student_edit' object.pk %}">Edit</a>
+{% endblock %}

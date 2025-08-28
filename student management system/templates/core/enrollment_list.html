@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Enrollments - SMS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0"><i class="bi bi-card-checklist me-2"></i>Enrollments</h2>
+  <a class="btn btn-primary" href="{% url 'enrollment_add' %}">Add Enrollment</a>
+</div>
+<div class="table-responsive">
+<table class="table table-hover table-striped table-bordered align-middle">
+  <thead><tr><th>Student</th><th>Course</th><th>Semester</th><th>Year</th><th>Grade</th><th></th></tr></thead>
+  <tbody>
+  {% for e in object_list %}
+    <tr>
+      <td>{{ e.student }}</td>
+      <td>{{ e.course }}</td>
+      <td>{{ e.semester }}</td>
+      <td>{{ e.year }}</td>
+      <td>{{ e.grade }}</td>
+      <td>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'enrollment_edit' e.pk %}"><i class="bi bi-pencil-square"></i></a>
+  <a class="btn btn-sm btn-outline-danger" href="{% url 'enrollment_delete' e.pk %}"><i class="bi bi-trash"></i></a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-muted">No enrollments.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

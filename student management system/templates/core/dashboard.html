@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - SMS{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Students</h6>
+        <div class="display-6">{{ student_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Courses</h6>
+        <div class="display-6">{{ course_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Departments</h6>
+        <div class="display-6">{{ department_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Enrollments</h6>
+        <div class="display-6">{{ enrollment_count }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

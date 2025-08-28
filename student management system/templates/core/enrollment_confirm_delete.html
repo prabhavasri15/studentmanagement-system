@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Delete Enrollment - SMS{% endblock %}
+{% block content %}
+<h2>Delete Enrollment</h2>
+<p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <a class="btn btn-secondary" href="{% url 'enrollment_list' %}">Cancel</a>
+  <button class="btn btn-danger" type="submit">Delete</button>
+</form>
+{% endblock %}
